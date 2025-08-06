@@ -7,9 +7,9 @@ document.getElementById("resumeForm").addEventListener("submit", function (e) {
   const skills = document.getElementById("skills").value.split(',').map(s => s.trim());
   const experience = document.getElementById("experience").value;
   const education = document.getElementById("education").value;
-   const Certificates = document.getElementById("Certificates").value.split(',').map(s => s.trim());
-  const Projects = document.getElementById("Projects").value;
-  const Publication = document.getElementById("Publication").value;
+  const certificates = document.getElementById("Certificates").value.split(',').map(s => s.trim());
+  const projects = document.getElementById("Projects").value;
+  const publication = document.getElementById("Publication").value;
   const template = document.getElementById("templateSelect").value;
 
   let html = '';
@@ -23,6 +23,9 @@ document.getElementById("resumeForm").addEventListener("submit", function (e) {
         <p><strong>Skills:</strong> ${skills.join(', ')}</p>
         <p><strong>Experience:</strong> ${experience}</p>
         <p><strong>Education:</strong> ${education}</p>
+        <p><strong>Certificates:</strong> ${certificates.join(', ')}</p>
+        <p><strong>Projects:</strong> ${projects}</p>
+        <p><strong>Publication:</strong> ${publication}</p>
       </div>
     `;
   } else if (template === "template2") {
@@ -42,6 +45,15 @@ document.getElementById("resumeForm").addEventListener("submit", function (e) {
         <section>
           <h3>Education</h3><p>${education}</p>
         </section>
+        <section>
+          <h3>Certificates</h3><ul>${certificates.map(cert => `<li>${cert}</li>`).join('')}</ul>
+        </section>
+        <section>
+          <h3>Projects</h3><p>${projects}</p>
+        </section>
+        <section>
+          <h3>Publication</h3><p>${publication}</p>
+        </section>
       </div>
     `;
   } else if (template === "template3") {
@@ -56,14 +68,15 @@ document.getElementById("resumeForm").addEventListener("submit", function (e) {
           <h4>Skills</h4><p>${skills.join(', ')}</p>
           <h4>Experience</h4><p>${experience}</p>
           <h4>Education</h4><p>${education}</p>
+          <h4>Certificates</h4><p>${certificates.join(', ')}</p>
+          <h4>Projects</h4><p>${projects}</p>
+          <h4>Publication</h4><p>${publication}</p>
         </div>
       </div>
     `;
   }
 
   const preview = document.getElementById("resumePreview");
-
-  // Reset previous content
   preview.innerHTML = html;
 });
 
