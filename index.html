@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resume Builder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>📝 Resume Builder</h1>
+
+    <form id="resumeForm">
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="email" id="email" placeholder="Email" required />
+      <textarea id="summary" placeholder="Summary"></textarea>
+      <input type="text" id="skills" placeholder="Skills (comma-separated)" />
+      <input type="text" id="experience" placeholder="Experience" />
+      <input type="text" id="education" placeholder="Education" />
+      <input type="text" id="Certificates" placeholder="Certificates (comma-separated)" />
+      <input type="text" id="Projects" placeholder="Projects" />
+      <input type="text" id="Publication" placeholder="Publication" />
+
+      <label for="templateSelect">Choose Template:</label>
+      <select id="templateSelect">
+        <option value="template1">Template 1</option>
+        <option value="template2">Template 2</option>
+        <option value="template3">Template 3</option>
+      </select>
+
+      <button type="submit">Generate Resume</button>
+    </form>
+
+    <div id="resumePreview"></div>
+
+    <button onclick="downloadPDF()">Download PDF</button>
+  </div>
+
+  <script src="libs/html2pdf.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
